@@ -379,15 +379,18 @@ export const SalesPage = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Customer Reference / Name
+                Customer Name or ID
               </label>
               <input
                 type="text"
-                placeholder="Walk-in or Customer ID"
+                placeholder="e.g. Eleanor Vance, Arthur Pendelton, or 14646"
                 value={newSale.customerReference}
                 onChange={(e) => setNewSale({ ...newSale, customerReference: e.target.value })}
-                className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 text-xs text-slate-900 font-medium border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 placeholder:text-slate-400"
               />
+              <p className="text-[10px] text-slate-400 mt-0.5">
+                New customers will be automatically added to the Customer Directory.
+              </p>
             </div>
 
             <div>
@@ -397,7 +400,7 @@ export const SalesPage = () => {
               <select
                 value={newSale.paymentMethod}
                 onChange={(e) => setNewSale({ ...newSale, paymentMethod: e.target.value })}
-                className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 text-xs text-slate-900 font-medium border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
               >
                 <option value="card">Card</option>
                 <option value="cash">Cash</option>
@@ -431,7 +434,7 @@ export const SalesPage = () => {
                     required
                     value={item.productSku}
                     onChange={(e) => handleItemChange(idx, 'productSku', e.target.value)}
-                    className="w-28 px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg uppercase font-mono"
+                    className="w-28 px-2.5 py-1.5 text-xs text-slate-900 font-medium bg-white border border-slate-300 rounded-lg uppercase font-mono"
                   />
                   <input
                     type="text"
@@ -439,7 +442,7 @@ export const SalesPage = () => {
                     required
                     value={item.productName}
                     onChange={(e) => handleItemChange(idx, 'productName', e.target.value)}
-                    className="flex-1 px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg"
+                    className="flex-1 px-2.5 py-1.5 text-xs text-slate-900 font-medium bg-white border border-slate-300 rounded-lg"
                   />
                   <input
                     type="number"
@@ -448,7 +451,7 @@ export const SalesPage = () => {
                     required
                     value={item.quantity}
                     onChange={(e) => handleItemChange(idx, 'quantity', e.target.value)}
-                    className="w-16 px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg text-center"
+                    className="w-16 px-2.5 py-1.5 text-xs text-slate-900 font-medium bg-white border border-slate-300 rounded-lg text-center"
                   />
                   <input
                     type="number"
@@ -458,7 +461,7 @@ export const SalesPage = () => {
                     required
                     value={item.unitPrice}
                     onChange={(e) => handleItemChange(idx, 'unitPrice', e.target.value)}
-                    className="w-20 px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg text-right"
+                    className="w-20 px-2.5 py-1.5 text-xs text-slate-900 font-medium bg-white border border-slate-300 rounded-lg text-right"
                   />
                   <span className="w-20 text-xs font-bold text-slate-800 text-right">
                     {formatCurrency((item.quantity || 0) * (item.unitPrice || 0), currency)}

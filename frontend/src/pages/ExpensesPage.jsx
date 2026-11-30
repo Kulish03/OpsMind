@@ -259,8 +259,11 @@ export const ExpensesPage = () => {
     },
   ]
 
-  // Monthly breakdown for chart
-  const monthlyTrendData = summary?.monthlyTrend || []
+  // Monthly breakdown for chart with normalized total field
+  const monthlyTrendData = (summary?.monthlyTrend || []).map((m) => ({
+    ...m,
+    total: m.total ?? m.totalAmount ?? m.amount ?? 0,
+  }))
 
   return (
     <div className="space-y-6">
@@ -291,19 +294,19 @@ export const ExpensesPage = () => {
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <StatCard
           title="Total Operating Expenses"
-          value={formatCurrency(summary?.totalExpenses, currency)}
+          value={formatCurrency(summary?.totalExpenses ?? summary?.totalExpensesAmount ?? 0, currency)}
           subtitle="Cumulative operational outflow"
           icon="profit"
         />
         <StatCard
           title="Expenses Count"
-          value={formatNumber(summary?.expenseCount)}
+          value={formatNumber(summary?.expenseCount ?? summary?.totalExpensesCount ?? summary?.totalCount ?? 0)}
           subtitle="Total receipts logged"
           icon="sales"
         />
         <StatCard
           title="Average Expense"
-          value={formatCurrency(summary?.averageExpense, currency)}
+          value={formatCurrency(summary?.averageExpense ?? summary?.averageExpenseAmount ?? 0, currency)}
           subtitle="Per expense entry"
           icon="transactions"
         />
@@ -342,7 +345,7 @@ export const ExpensesPage = () => {
                   }}
                   formatter={(val) => [formatCurrency(val, currency), 'Expenses']}
                 />
-                <Bar dataKey="total" fill="#f43f5e" radius={[4, 4, 0, 0]} barSize={24} />
+                <Bar dataKey="total" fill="#6366f1" radius={[4, 4, 0, 0]} barSize={28} />
               </BarChart>
             </ResponsiveContainer>
           </div>

@@ -241,19 +241,74 @@ export const createSale = async (businessId, saleData) => {
       })
     }
 
-    // 3. Update customer aggregate metrics if registered
-    if (sale.customerReference && sale.customerReference !== 'GUEST') {
-      await Customer.findOneAndUpdate(
-        { businessId, customerId: sale.customerReference },
-        {
-          $inc: {
-            totalOrders: 1,
-            totalSpend: totalAmount,
-            totalUnitsPurchased: totalUnits,
-          },
-          $set: { lastPurchaseDate: transactionDate },
+    // 3. Auto-link or create Customer in the Customer Management directory
+    const rawCust = (sale.customerReference || '').trim()
+    const isWalkIn =
+      !rawCust ||
+      rawCust.toUpperCase() === 'GUEST' ||
+      rawCust.toLowerCase() === 'walk-in' ||
+      rawCust.toLowerCase() === 'walk-in customer'
+
+    if (!isWalkIn) {
+      // Search for existing customer by customerId OR by name (case-insensitive)
+      let existingCustomer = await Customer.findOne({
+        businessId,
+        $or: [
+          { customerId: rawCust },
+          { name: new RegExp(`^${escapeRegex(rawCust)}$`, 'i') },
+        ],
+      })
+
+      if (existingCustomer) {
+        // Customer already exists: update total orders, total spend, units & recency
+        existingCustomer.totalOrders = (existingCustomer.totalOrders || 0) + 1
+        existingCustomer.totalSpend = Number(
+          ((existingCustomer.totalSpend || 0) + totalAmount).toFixed(2)
+        )
+        existingCustomer.totalUnitsPurchased =
+          (existingCustomer.totalUnitsPurchased || 0) + totalUnits
+        existingCustomer.lastPurchaseDate = transactionDate
+        if (!existingCustomer.firstPurchaseDate) {
+          existingCustomer.firstPurchaseDate = transactionDate
         }
-      )
+        if (!existingCustomer.rfm) existingCustomer.rfm = {}
+        existingCustomer.rfm.monetary = existingCustomer.totalSpend
+        existingCustomer.rfm.frequency = existingCustomer.totalOrders
+        existingCustomer.rfm.recencyDays = 0
+        existingCustomer.rfm.retentionStatus = 'ACTIVE'
+        await existingCustomer.save()
+
+        sale.customerReference = existingCustomer.customerId
+        await sale.save()
+      } else {
+        // Customer does not exist: auto-create new Customer profile!
+        const newCustomerId =
+          rawCust.toUpperCase().startsWith('CUST-') || /^\d+$/.test(rawCust)
+            ? rawCust
+            : `CUST-${Date.now().toString().slice(-5)}`
+
+        const newCustomer = await Customer.create({
+          businessId,
+          customerId: newCustomerId,
+          name: rawCust,
+          country: sale.billingCountry || 'United Kingdom',
+          firstPurchaseDate: transactionDate,
+          lastPurchaseDate: transactionDate,
+          totalOrders: 1,
+          totalSpend: Number(totalAmount.toFixed(2)),
+          totalUnitsPurchased: totalUnits,
+          rfm: {
+            recencyDays: 0,
+            frequency: 1,
+            monetary: Number(totalAmount.toFixed(2)),
+            retentionStatus: 'ACTIVE',
+          },
+          source: 'user_created',
+        })
+
+        sale.customerReference = newCustomer.customerId
+        await sale.save()
+      }
     }
   }
 

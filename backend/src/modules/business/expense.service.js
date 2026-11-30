@@ -284,26 +284,37 @@ export const getExpenseSummary = async (businessId, query = {}) => {
   ])
 
   const totals = totalAgg[0] || { totalAmount: 0, count: 0 }
+  const totalAmountNum = Number(totals.totalAmount.toFixed(2))
+  const countNum = totals.count
+  const avgAmountNum = countNum > 0 ? Number((totals.totalAmount / countNum).toFixed(2)) : 0
 
   return {
     businessId,
-    totalExpensesAmount: Number(totals.totalAmount.toFixed(2)),
-    totalExpensesCount: totals.count,
-    averageExpenseAmount:
-      totals.count > 0 ? Number((totals.totalAmount / totals.count).toFixed(2)) : 0,
+    // Provide both property conventions so frontend StatCards never show empty dash
+    totalExpensesAmount: totalAmountNum,
+    totalExpenses: totalAmountNum,
+    totalExpensesCount: countNum,
+    expenseCount: countNum,
+    totalCount: countNum,
+    averageExpenseAmount: avgAmountNum,
+    averageExpense: avgAmountNum,
     categoryBreakdown: categoryAgg.map((c) => ({
       category: c._id,
       totalAmount: Number(c.totalAmount.toFixed(2)),
+      total: Number(c.totalAmount.toFixed(2)),
       count: c.count,
     })),
     paymentMethodBreakdown: paymentMethodAgg.map((p) => ({
       paymentMethod: p._id,
       totalAmount: Number(p.totalAmount.toFixed(2)),
+      total: Number(p.totalAmount.toFixed(2)),
       count: p.count,
     })),
     monthlyTrend: monthlyTrendAgg.map((m) => ({
       month: m._id,
       totalAmount: Number(m.totalAmount.toFixed(2)),
+      total: Number(m.totalAmount.toFixed(2)),
+      amount: Number(m.totalAmount.toFixed(2)),
       count: m.count,
     })),
   }
