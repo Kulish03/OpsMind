@@ -48,7 +48,7 @@ export const seedDemoAccount = async () => {
   )
   console.log(`[OK] Demo Admin Account: ${demoAdmin.email} (Password: Password123!)`)
 
-  // 3. Demo Staff User Credentials
+  // 3. Demo Staff, Manager & Accountant User Credentials
   const demoStaff = await User.findOneAndUpdate(
     { email: 'staff@opsmind.io' },
     {
@@ -62,6 +62,32 @@ export const seedDemoAccount = async () => {
   )
   console.log(`[OK] Demo Staff Account: ${demoStaff.email} (Password: Password123!)`)
 
+  const demoManager = await User.findOneAndUpdate(
+    { email: 'manager@opsmind.io' },
+    {
+      name: 'Demo Operations Manager',
+      email: 'manager@opsmind.io',
+      password: hashedPassword,
+      role: 'manager',
+      businessId,
+    },
+    { upsert: true, new: true }
+  )
+  console.log(`[OK] Demo Manager Account: ${demoManager.email} (Password: Password123!)`)
+
+  const demoAccountant = await User.findOneAndUpdate(
+    { email: 'accountant@opsmind.io' },
+    {
+      name: 'Demo Financial Auditor',
+      email: 'accountant@opsmind.io',
+      password: hashedPassword,
+      role: 'accountant',
+      businessId,
+    },
+    { upsert: true, new: true }
+  )
+  console.log(`[OK] Demo Accountant Account: ${demoAccountant.email} (Password: Password123!)`)
+
   // 4. Generate Initial Actionable Recommendations
   try {
     const recs = await generateRecommendations(businessId)
@@ -71,14 +97,15 @@ export const seedDemoAccount = async () => {
   }
 
   console.log('=' .repeat(60))
-  console.log(' DEMO CREDENTIALS:')
-  console.log('   URL:      http://localhost:5173 (or deployed domain)')
-  console.log('   Admin:    demo@opsmind.io / Password123!')
-  console.log('   Staff:    staff@opsmind.io / Password123!')
-  console.log('   Tenant:   default_sme_retail (OpsMind SME Retail Ltd)')
+  console.log(' DEMO CREDENTIALS (All use Password123!):')
+  console.log('   Admin:      demo@opsmind.io')
+  console.log('   Manager:    manager@opsmind.io')
+  console.log('   Accountant: accountant@opsmind.io')
+  console.log('   Staff:      staff@opsmind.io')
+  console.log('   Tenant:     default_sme_retail (OpsMind SME Retail Ltd)')
   console.log('=' .repeat(60))
 
-  return { demoAdmin, demoStaff, business }
+  return { demoAdmin, demoManager, demoAccountant, demoStaff, business }
 }
 
 // If invoked directly from CLI

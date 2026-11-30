@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { AlertBanner } from '../components/common/AlertBanner'
-import { Bot, Lock, Mail, User, Building2, ArrowRight } from 'lucide-react'
+import { Bot, Lock, Mail, User, Building2, ArrowRight, ShieldCheck } from 'lucide-react'
 
 export const RegisterPage = () => {
   const navigate = useNavigate()
@@ -14,6 +14,7 @@ export const RegisterPage = () => {
     businessName: '',
     businessType: 'retail',
     currency: 'GBP',
+    role: 'admin',
   })
   const [error, setError] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -80,7 +81,7 @@ export const RegisterPage = () => {
                   placeholder="Alice Morgan"
                   value={form.name}
                   onChange={handleChange}
-                  className="w-full pl-10 pr-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                  className="w-full pl-10 pr-3 py-2 text-sm text-slate-900 font-medium bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
                 />
               </div>
             </div>
@@ -101,7 +102,7 @@ export const RegisterPage = () => {
                   placeholder="alice@mybusiness.com"
                   value={form.email}
                   onChange={handleChange}
-                  className="w-full pl-10 pr-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                  className="w-full pl-10 pr-3 py-2 text-sm text-slate-900 font-medium bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
                 />
               </div>
             </div>
@@ -123,8 +124,31 @@ export const RegisterPage = () => {
                   placeholder="At least 8 characters"
                   value={form.password}
                   onChange={handleChange}
-                  className="w-full pl-10 pr-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                  className="w-full pl-10 pr-3 py-2 text-sm text-slate-900 font-medium bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
                 />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5" htmlFor="role">
+                Account Role
+              </label>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                  <ShieldCheck className="w-4 h-4 text-indigo-500" />
+                </div>
+                <select
+                  id="role"
+                  name="role"
+                  value={form.role}
+                  onChange={handleChange}
+                  className="w-full pl-10 pr-3 py-2 text-sm text-slate-900 font-medium bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                >
+                  <option value="admin">Admin (Business Owner / Full Access)</option>
+                  <option value="manager">Manager (Store Operations & Inventory)</option>
+                  <option value="accountant">Accountant (Finance & Expense Auditing)</option>
+                  <option value="staff">Staff (Cashier / POS Floor Staff)</option>
+                </select>
               </div>
             </div>
 
@@ -144,7 +168,7 @@ export const RegisterPage = () => {
                   placeholder="Apex Retailers Ltd"
                   value={form.businessName}
                   onChange={handleChange}
-                  className="w-full pl-10 pr-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                  className="w-full pl-10 pr-3 py-2 text-sm text-slate-900 font-medium bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
                 />
               </div>
             </div>
@@ -159,7 +183,7 @@ export const RegisterPage = () => {
                   name="businessType"
                   value={form.businessType}
                   onChange={handleChange}
-                  className="w-full py-2 px-3 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                  className="w-full py-2 px-3 text-sm text-slate-900 font-medium bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
                 >
                   <option value="retail">Retail</option>
                   <option value="wholesale">Wholesale</option>
@@ -179,7 +203,7 @@ export const RegisterPage = () => {
                   name="currency"
                   value={form.currency}
                   onChange={handleChange}
-                  className="w-full py-2 px-3 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                  className="w-full py-2 px-3 text-sm text-slate-900 font-medium bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
                 >
                   <option value="GBP">GBP (£)</option>
                   <option value="USD">USD ($)</option>

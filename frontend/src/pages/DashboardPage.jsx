@@ -26,7 +26,7 @@ import {
   CartesianGrid,
   ResponsiveContainer,
 } from 'recharts'
-import api from '../services/api'
+import api, { API_BASE_URL } from '../services/api'
 import { useAuth } from '../context/AuthContext'
 import { formatCurrency, formatNumber, formatPercent } from '../utils/formatters'
 import StatCard from '../components/common/StatCard'
@@ -53,8 +53,7 @@ export const DashboardPage = () => {
     try {
       setDownloadingPdf(true)
       const token = localStorage.getItem('opsmind_token')
-      const baseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api'
-      const response = await fetch(`${baseUrl}/reports/executive-summary/pdf`, {
+      const response = await fetch(`${API_BASE_URL}/reports/executive-summary/pdf`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

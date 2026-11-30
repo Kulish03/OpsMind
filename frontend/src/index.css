@@ -7,6 +7,14 @@
     @apply bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-800;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
+
+  /* Force all input, select and textarea text to crisp black */
+  input, select, textarea {
+    color: #0f172a !important;
+  }
+  input::placeholder, textarea::placeholder {
+    color: #94a3b8 !important;
+  }
 }
 
 /* Custom subtle scrollbars */

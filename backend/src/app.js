@@ -54,6 +54,14 @@ app.use(express.json({ limit: '1mb' }))
 app.use(express.urlencoded({ extended: true, limit: '1mb' }))
 app.use(express.text({ type: ['text/plain', 'text/csv'], limit: '5mb' }))
 
+// Route Normalizer: Gracefully handle requests missing the '/api' prefix (e.g. if VITE_API_BASE_URL on client omitted '/api')
+app.use((req, res, next) => {
+  if (!req.url.startsWith('/api') && req.url !== '/' && !req.url.startsWith('/docs')) {
+    req.url = `/api${req.url}`
+  }
+  next()
+})
+
 // Rate Limiting Guards
 app.use('/api/auth/login', authLimiter)
 app.use('/api/auth/register', authLimiter)

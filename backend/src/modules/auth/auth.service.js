@@ -24,7 +24,7 @@ export const generateToken = (user) => {
 /**
  * Register a new user and create their initial business tenant
  */
-export const registerUser = async ({ name, email, password, businessName, businessType, currency }) => {
+export const registerUser = async ({ name, email, password, businessName, businessType, currency, role }) => {
   // Check if user already exists
   const existingUser = await User.findOne({ email })
   if (existingUser) {
@@ -52,13 +52,13 @@ export const registerUser = async ({ name, email, password, businessName, busine
   })
   await business.save()
 
-  // 2. Create User Profile with 'admin' privileges for the new tenant
+  // 2. Create User Profile with selected role for the new tenant
   const user = new User({
     businessId,
     name,
     email,
     password,
-    role: 'admin',
+    role: role || 'admin',
     lastLogin: new Date(),
   })
   await user.save()
