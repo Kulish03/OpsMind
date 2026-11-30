@@ -132,12 +132,17 @@ export const createExpense = async (businessId, expenseData) => {
   }
 
   const date = expenseData.date ? new Date(expenseData.date) : new Date()
+  const description =
+    expenseData.description?.trim() ||
+    expenseData.title?.trim() ||
+    'Operating Expense'
 
   const expense = new Expense({
     ...expenseData,
     expenseId,
     businessId, // Invariant: strict tenant scoping
     date,
+    description,
     amount: Number(expenseData.amount),
     source: expenseData.source || 'user_created',
   })
@@ -174,6 +179,9 @@ export const updateExpense = async (businessId, identifier, updateData) => {
   }
   if (updateData.amount !== undefined) {
     updateData.amount = Number(updateData.amount)
+  }
+  if (updateData.title && !updateData.description) {
+    updateData.description = updateData.title
   }
 
   Object.assign(expense, updateData)

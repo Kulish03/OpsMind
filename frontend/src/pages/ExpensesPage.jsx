@@ -146,27 +146,22 @@ export const ExpensesPage = () => {
     setError(null)
 
     try {
+      const payload = {
+        title: formData.title.trim(),
+        description: formData.title.trim(),
+        category: formData.category,
+        amount: Number(formData.amount),
+        date: formData.date,
+        paymentMethod: formData.paymentMethod,
+        vendor: formData.vendor.trim() || undefined,
+        notes: formData.notes.trim() || undefined,
+      }
+
       if (editingExpense) {
-        await api.put(`/expenses/${editingExpense._id || editingExpense.id}`, {
-          title: formData.title.trim(),
-          category: formData.category,
-          amount: Number(formData.amount),
-          date: formData.date,
-          paymentMethod: formData.paymentMethod,
-          vendor: formData.vendor.trim() || undefined,
-          notes: formData.notes.trim() || undefined,
-        })
+        await api.put(`/expenses/${editingExpense._id || editingExpense.id}`, payload)
         setSuccessMsg('Expense record updated.')
       } else {
-        await api.post('/expenses', {
-          title: formData.title.trim(),
-          category: formData.category,
-          amount: Number(formData.amount),
-          date: formData.date,
-          paymentMethod: formData.paymentMethod,
-          vendor: formData.vendor.trim() || undefined,
-          notes: formData.notes.trim() || undefined,
-        })
+        await api.post('/expenses', payload)
         setSuccessMsg('New expense recorded.')
       }
 
@@ -435,7 +430,7 @@ export const ExpensesPage = () => {
               placeholder="e.g. Warehouse electricity bill"
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg"
+              className="w-full px-3 py-2 text-xs text-slate-900 font-medium border border-slate-300 rounded-lg placeholder:text-slate-400"
             />
           </div>
 
@@ -445,17 +440,18 @@ export const ExpensesPage = () => {
               <select
                 value={formData.category}
                 onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg"
+                className="w-full px-3 py-2 text-xs text-slate-900 font-medium border border-slate-300 rounded-lg"
               >
-                <option value="Rent">Rent</option>
+                <option value="Platform & Marketplace Fees">Platform & Marketplace Fees</option>
+                <option value="Packaging & Logistics">Packaging & Logistics</option>
+                <option value="Payroll & Wages">Payroll & Wages</option>
+                <option value="Rent & Facilities">Rent & Facilities</option>
                 <option value="Utilities">Utilities</option>
-                <option value="Salaries">Salaries</option>
+                <option value="Banking & Financial Charges">Banking & Financial Charges</option>
+                <option value="Marketing & Advertising">Marketing & Advertising</option>
                 <option value="Inventory">Inventory</option>
-                <option value="Shipping">Shipping</option>
-                <option value="Marketing">Marketing</option>
                 <option value="Software">Software</option>
                 <option value="Maintenance">Maintenance</option>
-                <option value="Insurance">Insurance</option>
                 <option value="Other">Other</option>
               </select>
             </div>
@@ -471,7 +467,7 @@ export const ExpensesPage = () => {
                 placeholder="0.00"
                 value={formData.amount}
                 onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
-                className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg"
+                className="w-full px-3 py-2 text-xs text-slate-900 font-medium border border-slate-300 rounded-lg placeholder:text-slate-400"
               />
             </div>
           </div>
@@ -484,7 +480,7 @@ export const ExpensesPage = () => {
                 required
                 value={formData.date}
                 onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg"
+                className="w-full px-3 py-2 text-xs text-slate-900 font-medium border border-slate-300 rounded-lg"
               />
             </div>
             <div>
@@ -494,7 +490,7 @@ export const ExpensesPage = () => {
               <select
                 value={formData.paymentMethod}
                 onChange={(e) => setFormData({ ...formData, paymentMethod: e.target.value })}
-                className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg"
+                className="w-full px-3 py-2 text-xs text-slate-900 font-medium border border-slate-300 rounded-lg"
               >
                 <option value="bank_transfer">Bank Transfer</option>
                 <option value="card">Corporate Card</option>
@@ -512,7 +508,7 @@ export const ExpensesPage = () => {
               placeholder="e.g. British Gas, Royal Mail"
               value={formData.vendor}
               onChange={(e) => setFormData({ ...formData, vendor: e.target.value })}
-              className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg"
+              className="w-full px-3 py-2 text-xs text-slate-900 font-medium border border-slate-300 rounded-lg placeholder:text-slate-400"
             />
           </div>
 
@@ -523,7 +519,7 @@ export const ExpensesPage = () => {
               placeholder="Tax deduction notes or receipt number"
               value={formData.notes}
               onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-              className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg"
+              className="w-full px-3 py-2 text-xs text-slate-900 font-medium border border-slate-300 rounded-lg placeholder:text-slate-400"
             />
           </div>
         </form>

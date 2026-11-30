@@ -24,26 +24,26 @@ router.get('/', validateQuery(queryExpenseSchema), expenseController.getExpenses
 // Fetch single expense by ID or expenseId
 router.get('/:id', expenseController.getExpenseById)
 
-// Create a new expense (Admin & Manager only)
+// Create a new expense (Admin, Manager & Accountant)
 router.post(
   '/',
-  requireRole(['admin', 'manager']),
+  requireRole(['admin', 'manager', 'accountant']),
   validateRequest(createExpenseSchema),
   expenseController.createExpense
 )
 
-// Update expense record (Admin & Manager only)
+// Update expense record (Admin, Manager & Accountant)
 router.put(
   '/:id',
-  requireRole(['admin', 'manager']),
+  requireRole(['admin', 'manager', 'accountant']),
   validateRequest(updateExpenseSchema),
   expenseController.updateExpense
 )
 
-// Delete expense record (Admin & Manager only)
+// Delete expense record (Admin, Manager & Accountant)
 router.delete(
   '/:id',
-  requireRole(['admin', 'manager']),
+  requireRole(['admin', 'manager', 'accountant']),
   expenseController.deleteExpense
 )
 
