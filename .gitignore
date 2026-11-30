@@ -79,6 +79,5 @@ data/processed/*
 data/synthetic/*
 !data/synthetic/.gitkeep
 
-# ML Model Artifacts (Track code, not bulky binary files in git)
-ml_service/src/models/artifacts/*
-!ml_service/src/models/artifacts/.gitkeep
+# ML Model Artifacts (Tracked for production container deployment)
+# ml_service/src/models/artifacts/* is tracked

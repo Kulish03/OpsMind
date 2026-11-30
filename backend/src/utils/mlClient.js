@@ -1,9 +1,15 @@
 /**
  * HTTP Client to communicate with the Python FastAPI ML Service
  */
-const ML_SERVICE_URL = process.env.ML_SERVICE_URL || 'http://localhost:8000'
+const rawUrl =
+  process.env.ML_SERVICE_URL ||
+  (process.env.NODE_ENV === 'production'
+    ? 'https://opsmind-5og4.onrender.com'
+    : 'https://opsmind-5og4.onrender.com')
 
-const makeRequest = async (endpoint, method = 'GET', body = null, timeoutMs = 8000) => {
+const ML_SERVICE_URL = rawUrl.trim().replace(/\/+$/, '')
+
+const makeRequest = async (endpoint, method = 'GET', body = null, timeoutMs = 60000) => {
   const controller = new AbortController()
   const timeoutId = setTimeout(() => controller.abort(), timeoutMs)
 
@@ -34,7 +40,7 @@ const makeRequest = async (endpoint, method = 'GET', body = null, timeoutMs = 80
 
 export const checkMLServiceHealth = async () => {
   try {
-    const data = await makeRequest('/health', 'GET', null, 2500)
+    const data = await makeRequest('/health', 'GET', null, 30000)
     return {
       status: 'connected',
       version: data.version,

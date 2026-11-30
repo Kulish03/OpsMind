@@ -1,0 +1,15 @@
+{
+  "evaluated_at": "2026-11-29T13:53:28.258910+00:00",
+  "total_products_evaluated": 3807,
+  "sufficient_data_count": 3806,
+  "insufficient_data_count": 1,
+  "risk_distribution": {
+    "OUT_OF_STOCK": 2473,
+    "CRITICAL": 23,
+    "HIGH": 28,
+    "MODERATE": 12,
+    "HEALTHY": 1270
+  },
+  "critical_or_out_of_stock_count": 2496,
+  "model_version": "1.0.0"
+}

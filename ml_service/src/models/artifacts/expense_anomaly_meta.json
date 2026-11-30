@@ -1,0 +1,98 @@
+{
+  "model_type": "IsolationForest_With_Statistical_Baselines",
+  "model_version": "1.0.0",
+  "domain": "expenses",
+  "trained_at": "2026-11-11T13:35:40.482375+00:00",
+  "total_samples": 232,
+  "contamination_rate": 0.04,
+  "anomalies_detected": 10,
+  "category_statistical_baselines": {
+    "Banking & Financial Charges": {
+      "count": 133,
+      "mean": 408.43,
+      "std": 1649.36,
+      "median": 36.3,
+      "q1": 15.0,
+      "q3": 149.16,
+      "iqr": 134.16,
+      "upper_fence": 350.4,
+      "extreme_fence": 551.64
+    },
+    "Marketing & Advertising": {
+      "count": 13,
+      "mean": 2341.59,
+      "std": 392.29,
+      "median": 2269.07,
+      "q1": 2010.48,
+      "q3": 2652.55,
+      "iqr": 642.07,
+      "upper_fence": 3615.66,
+      "extreme_fence": 4578.76
+    },
+    "Packaging & Logistics": {
+      "count": 13,
+      "mean": 1348.53,
+      "std": 252.75,
+      "median": 1372.51,
+      "q1": 1161.91,
+      "q3": 1533.92,
+      "iqr": 372.01,
+      "upper_fence": 2091.93,
+      "extreme_fence": 2649.95
+    },
+    "Payroll & Wages": {
+      "count": 13,
+      "mean": 15121.1,
+      "std": 846.67,
+      "median": 15141.81,
+      "q1": 14324.97,
+      "q3": 15648.89,
+      "iqr": 1323.92,
+      "upper_fence": 17634.77,
+      "extreme_fence": 19620.65
+    },
+    "Platform & Marketplace Fees": {
+      "count": 34,
+      "mean": 7324.78,
+      "std": 4619.55,
+      "median": 5909.88,
+      "q1": 5233.47,
+      "q3": 8071.66,
+      "iqr": 2838.19,
+      "upper_fence": 12328.95,
+      "extreme_fence": 16586.23
+    },
+    "Rent & Facilities": {
+      "count": 13,
+      "mean": 4998.25,
+      "std": 89.17,
+      "median": 5004.88,
+      "q1": 4932.35,
+      "q3": 5060.52,
+      "iqr": 128.17,
+      "upper_fence": 5252.78,
+      "extreme_fence": 5445.03
+    },
+    "Utilities": {
+      "count": 13,
+      "mean": 1036.35,
+      "std": 105.87,
+      "median": 1066.25,
+      "q1": 981.16,
+      "q3": 1092.07,
+      "iqr": 110.91,
+      "upper_fence": 1258.43,
+      "extreme_fence": 1424.8
+    }
+  },
+  "feature_set": [
+    "amount",
+    "day_of_week",
+    "cat_z_score",
+    "cat_iqr_ratio"
+  ],
+  "score_normalization": {
+    "min_decision_function": -0.1930454105769842,
+    "max_decision_function": 0.22550308493257337
+  }
+}

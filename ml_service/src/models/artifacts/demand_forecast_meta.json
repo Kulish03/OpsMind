@@ -1,0 +1,51 @@
+{
+  "model_type": "RandomForestRegressor",
+  "model_version": "1.0.0",
+  "trained_at": "2026-11-11T13:35:22.044583+00:00",
+  "train_samples": 288,
+  "test_samples": 72,
+  "train_date_range": [
+    "2010-12-15",
+    "2011-09-28"
+  ],
+  "test_date_range": [
+    "2011-09-29",
+    "2011-12-09"
+  ],
+  "evaluation": {
+    "naive_baseline": {
+      "mae": 12661.29,
+      "rmse": 16501.45,
+      "wape_pct": 52.51
+    },
+    "moving_average_7d_baseline": {
+      "mae": 10876.78,
+      "rmse": 14793.3,
+      "wape_pct": 45.11
+    },
+    "random_forest_model": {
+      "mae": 7127.4,
+      "rmse": 11275.71,
+      "wape_pct": 29.56,
+      "residual_std": 10125.43
+    },
+    "wape_improvement_vs_ma7_pct": 34.47,
+    "mae_improvement_vs_ma7_pct": 34.47
+  },
+  "feature_importance": {
+    "lag_1": 0.0908,
+    "lag_2": 0.03,
+    "lag_3": 0.0155,
+    "lag_7": 0.3927,
+    "lag_14": 0.0554,
+    "rolling_mean_7": 0.0431,
+    "rolling_std_7": 0.0329,
+    "rolling_mean_14": 0.0202,
+    "day_of_week": 0.1358,
+    "is_weekend": 0.085,
+    "day_of_month": 0.0573,
+    "month": 0.0413
+  },
+  "avg_revenue_per_unit": 1.85,
+  "last_known_date": "2011-12-09"
+}

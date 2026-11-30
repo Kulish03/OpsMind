@@ -1,0 +1,32 @@
+{
+  "model_type": "IsolationForest_Sales",
+  "model_version": "1.0.0",
+  "domain": "sales",
+  "trained_at": "2026-11-11T13:36:01.802234+00:00",
+  "samples_trained": 50000,
+  "contamination_rate": 0.01,
+  "statistical_baselines": {
+    "quantity": {
+      "median": 4.0,
+      "mean": 10.62,
+      "std": 156.28,
+      "upper_fence": 41.0
+    },
+    "line_total": {
+      "median": 9.92,
+      "mean": 20.23,
+      "std": 270.63,
+      "upper_fence": 59.1
+    }
+  },
+  "feature_set": [
+    "Quantity",
+    "UnitPrice",
+    "LineTotal",
+    "day_of_week"
+  ],
+  "score_normalization": {
+    "min_decision_function": -0.11124865339954093,
+    "max_decision_function": 0.3205940502285346
+  }
+}
